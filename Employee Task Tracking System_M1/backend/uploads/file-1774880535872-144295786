@@ -1,0 +1,98 @@
+# TaskFlow — Complete Flow Walkthrough
+
+## What Was Changed
+
+### 1. Registration — Combined Manager + Admin, 2-role system
+The old 3-role register (Employee / Manager / Admin) was **merged into 2 roles**:
+- **Manager / Admin** — creates & manages tasks; no Employee ID needed
+- **Employee** — views & updates tasks; must enter a valid Manager ID to register
+
+### 2. Manager Registration
+- Shows a **"Your Manager ID"** field (e.g. `MGR001`) — this is the unique key employees will use to link to this manager
+- The Employee ID field is **gone** for employees
+
+### 3. Employee Registration  
+- Shows a **"Manager ID *"** field — must match an existing manager's ID
+- Registration is **blocked** with a clear error if the Manager ID doesn't exist
+- Validated in real-time before proceeding to Step 2
+
+### 4. Create Task — Assignee list filtered
+- The **Assign To** section now shows **ONLY employees who registered with this manager's ID**
+- No admins, managers, or external users appear
+- If no employees have registered yet, a clear message explains what to do
+
+### 5. Sidebar & Dashboard Labels
+- Manager login shows **"MANAGER PANEL"** in the sidebar
+- Manager dashboard eyebrow says **"Manager"** (not "Admin")
+- Manager gets full navigation: Dashboard, All Tasks, Team, Analytics, Create Task
+
+### 6. Database Cleaned
+All dummy/seeded users and tasks removed. Only real registered users appear.
+
+---
+
+## Verified End-to-End Flow
+
+````carousel
+### Step 1 — Registration page (2 roles only)
+- Manager / Admin card + Employee card
+- No 3rd "Admin" option
+- Manager gets "Your Manager ID" field
+- Employee gets "Manager ID *" validation field
+
+<!-- slide -->
+
+### Step 2 — Manager Dashboard (Ravi Kumar)
+- Sidebar shows "MANAGER PANEL"  
+- Eyebrow shows "Manager"
+- "+  Create Task" button available
+- All Tasks / Team / Analytics / Create Task in nav
+
+<!-- slide -->
+
+### Step 3 — Create Task (filtered assignees)
+- "Assign To" section shows ONLY Alice Smith
+- No admins or other managers listed
+- Empty state shown if no employees registered yet
+
+<!-- slide -->
+
+### Step 4 — Employee Dashboard (Alice Smith)
+- Sidebar shows "EMPLOYEE"
+- Sees only her assigned tasks
+- Status buttons: → In Progress → In Review → Done
+
+<!-- slide -->
+
+### Step 5 — Task Completed (Employee side)
+- "Design Homepage Hero Section" status: **Done**
+- Progress bar: **100%** (green)
+- Filter tabs: Done 1
+
+<!-- slide -->
+
+### Step 6 — Manager sees completed task
+- Ravi Kumar's dashboard: Done 1
+- Task card shows: Done • High • Apr 30 • AS avatar
+- Full task lifecycle complete ✅
+````
+
+---
+
+## Test Credentials (currently in DB)
+
+| Role | Email | Password | Manager/Employee ID |
+|------|-------|----------|---------------------|
+| Manager | ravi@techcorp.com | password123 | MGR001 |
+| Employee | alice@techcorp.com | password123 | (Manager: MGR001) |
+
+---
+
+## How to Register a New Employee
+
+1. Go to `/register`
+2. Select **Employee** card
+3. Fill name, email, company
+4. Enter **MGR001** in the Manager ID field
+5. Click Continue → and set password
+6. Done — Alice/new employee appears in Ravi's "Assign To" list
